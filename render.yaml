@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: junggu-arcade-six
+    runtime: node
+    plan: free
+    buildCommand: node deploy.cjs
+    startCommand: node app/server.cjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: "0.0.0.0"
